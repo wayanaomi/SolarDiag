@@ -1,0 +1,4 @@
+This directory holds genuinely submitted diagnostic case records (one JSON
+file per case, written by prolog/server.pl's persist_case/3). It is
+intentionally empty in version control — no seed/demo case files are ever
+committed here.

@@ -1,0 +1,36 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+
+# Prolog runtime artifacts
+prolog/data/cases/*.json
+!prolog/data/cases/.gitkeep
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+
+# Generated academic API test records
+prolog/data/academic_tests/*.json
+!prolog/data/academic_tests/.gitkeep
+
+# Local backups and pre-deployment copies
+*.backup
+*.backup-*
+*.predeploy
+*.predeploy-*
+prolog.backup-*/
+*backup-*
+*predeploy*
