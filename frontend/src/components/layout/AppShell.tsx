@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import clsx from "clsx";
 import {
   LayoutDashboard,
@@ -11,6 +11,7 @@ import {
   FlaskConical,
   Info,
   Sun,
+  LogOut,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -24,10 +25,18 @@ const NAV_ITEMS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  async function logout() {
+    await fetch("/api/access/logout", { method: "POST" });
+    router.replace("/access");
+  }
+
+  if (pathname === "/access") return <>{children}</>;
 
   return (
-    <div className="flex min-h-screen">
-      <aside className="hidden w-64 flex-shrink-0 flex-col border-r border-border bg-navy-950 text-white md:flex">
+    <div className="min-h-screen md:pl-64">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden h-screen w-64 flex-col overflow-y-auto border-r border-border bg-navy-950 text-white md:flex">
         <div className="flex items-center gap-2 px-5 py-5">
           <Sun className="h-6 w-6 text-solar-green-500" strokeWidth={2} />
           <div>
@@ -35,6 +44,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <p className="text-[11px] leading-tight text-white/60">Expert System</p>
           </div>
         </div>
+
         <nav className="flex-1 space-y-1 px-3 py-2">
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const active = href === "/" ? pathname === "/" : pathname?.startsWith(href);
@@ -55,13 +65,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
-        <div className="border-t border-white/10 px-5 py-4 text-[11px] leading-relaxed text-white/50">
-          Advisory diagnostic tool. Qualified personnel must verify findings before any
-          maintenance action.
+
+        <div className="mt-auto border-t border-white/10 px-5 py-4">
+          <p className="text-[11px] leading-relaxed text-white/50">
+            Advisory diagnostic tool. Qualified personnel must verify findings
+            before any maintenance action.
+          </p>
+          <button
+            type="button"
+            onClick={logout}
+            className="mt-4 flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <LogOut className="h-4 w-4" />
+            Lock and sign out
+          </button>
         </div>
       </aside>
 
-      <div className="flex min-h-screen flex-1 flex-col">
+      <div className="flex min-h-screen flex-col">
         <header className="border-b border-border bg-surface px-4 py-3 md:hidden">
           <div className="mb-3 flex items-center gap-2">
             <Sun className="h-5 w-5 text-solar-green-600" />
@@ -85,8 +106,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               );
             })}
           </nav>
+          <button
+            type="button"
+            onClick={logout}
+            className="mt-3 flex items-center gap-2 text-xs text-foreground-muted"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Lock and sign out
+          </button>
         </header>
-        <main className="flex-1 bg-background px-4 py-6 md:px-8 md:py-8">
+
+        <main className="min-h-screen flex-1 bg-background px-4 py-6 md:px-8 md:py-8">
           <div className="mx-auto w-full max-w-6xl">{children}</div>
         </main>
       </div>

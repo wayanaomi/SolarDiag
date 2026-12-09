@@ -99,3 +99,182 @@ body {
 .sd-input::placeholder {
   color: #9aa3af;
 }
+
+/* ---------------------------------------------------------------------- */
+/* Secure SolarDiag access screen                                          */
+/* ---------------------------------------------------------------------- */
+.access-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  color: #f4f6fa;
+  background: #0d111b;
+}
+
+.access-panel {
+  width: 100%;
+  max-width: 32rem;
+  padding: 2.5rem;
+  border: 1px solid #293244;
+  border-radius: 0.85rem;
+  background: #151c29;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 28%);
+}
+
+.access-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 2.8rem;
+  color: #f8fafc;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.access-brand-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgb(47 154 92 / 35%);
+  border-radius: 0.65rem;
+  color: #55bd7d;
+  background: rgb(47 154 92 / 10%);
+}
+
+.access-heading {
+  margin-bottom: 2rem;
+}
+
+.access-lock-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1.25rem;
+  place-items: center;
+  border-radius: 0.6rem;
+  color: #a9b8ca;
+  background: #252f40;
+}
+
+.access-eyebrow {
+  margin-bottom: 0.6rem;
+  color: #8ca0b8;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.access-heading h1 {
+  color: #f8fafc;
+  font-size: clamp(1.9rem, 6vw, 2.45rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.access-description {
+  margin-top: 0.8rem;
+  color: #a8b2c1;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.access-form label {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.access-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid #465166;
+  border-radius: 0.5rem;
+  background: #202938;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.access-input-wrap:focus-within {
+  border-color: #4da873;
+  box-shadow: 0 0 0 3px rgb(47 154 92 / 15%);
+}
+
+.access-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.85rem 0.9rem;
+  outline: none;
+  color: #f8fafc;
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+.access-input-wrap input::placeholder {
+  color: #7e8a9d;
+}
+
+.access-visibility {
+  display: grid;
+  flex-shrink: 0;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  color: #c2cad5;
+}
+
+.access-visibility:hover {
+  color: #ffffff;
+}
+
+.access-error {
+  margin-top: 0.7rem;
+  color: #fca5a5;
+  font-size: 0.8rem;
+}
+
+.access-submit {
+  width: 100%;
+  margin-top: 1.15rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #287b4b;
+  border-radius: 0.5rem;
+  color: #ffffff;
+  background: #27824e;
+  font-size: 0.88rem;
+  font-weight: 650;
+  transition: background 150ms ease, opacity 150ms ease;
+}
+
+.access-submit:hover:not(:disabled) {
+  background: #1f6b40;
+}
+
+.access-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.access-footer {
+  margin-top: 2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid #2b3545;
+  color: #8491a3;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .access-panel {
+    padding: 1.6rem;
+  }
+
+  .access-brand {
+    margin-bottom: 2.1rem;
+  }
+}
